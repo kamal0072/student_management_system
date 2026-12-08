@@ -21,3 +21,11 @@ def fatorial():
     print(fact)
 
 odd()
+
+def sum_off_num():
+    total = 0
+    for i in range(5):
+        total += i
+    print(total)
+
+sum_off_num()
