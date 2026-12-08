@@ -13,3 +13,11 @@ def odd():
             print("Odd : ", i)
 
 odd()
+
+def fatorial():
+    fact = 1
+    for i in range(5):
+        fact *= i
+    print(fact)
+
+odd()
