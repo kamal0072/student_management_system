@@ -167,3 +167,102 @@ def search_student_records(keywork):
 # search_student_records('django')
 # search_student_records('ReactJs')
 # search_student_records('Js')
+
+
+
+# pagination
+# filtering 
+# sorting 
+
+def sort_student(sort_by = "marks", order = "DESC", LIMIT=10):
+    connection = get_connection()
+    if not connection:
+        print("Something went Wrong..")
+        return
+    cursor  = connection.cursor()
+    allowed_columns = ["id",
+    "first_name",
+    "last_name" ,
+    "age", 
+    "marks" ,
+    "city" ,
+    "course",
+    "enrollment_date" ]
+    if sort_by not in allowed_columns:
+        print("Invalid column selected")
+        return
+    order = order.upper()
+    if order not in ["DESC", "ASC"]:
+        print("Invalid sorting ")
+        connection.close()
+        return
+    query = f"""SELECT *FROM students
+    ORDER BY {sort_by} {order} LIMIT {LIMIT}"""
+    try:
+        cursor.execute(query)
+        result =  cursor.fetchall()
+        for stu in result:
+            print(stu[9])
+    except Exception as err:
+        print(err)
+    finally:
+        cursor.close()
+        connection.close()
+
+# sort_student(order='asc', LIMIT=100)
+
+
+
+def statisicalAnalysys():
+    connection = get_connection()
+    if not connection:
+        print("Something went Wrong..")
+        return
+    cursor  = connection.cursor()
+    try:
+        query1 = """SELECT 
+        COUNT(*) as total_students,
+        AVG(marks) as avg_marks,
+        MIN(marks) as min_marks,
+        MAX(marks) as max_marks
+        FROM students
+        """
+        cursor.execute(query1)
+        result = cursor.fetchone()
+        print("Total Marks : ", result[0])
+        print("Total Marks : ", result[1])
+        print("Total Marks : ", result[2])
+        print("Total Marks : ", result[3])
+        print("Second query".center(20, "-"))
+        query2 = """
+    SELECT course, COUNT(*) as total_stu
+    FROM students
+    GROUP BY course
+    ORDER by  total_stu DESC
+"""
+        cursor.execute(query2)
+        result2 = cursor.fetchall()
+        # print(result2[0])
+        # print(result2[1])
+        # print(result2[2])
+        for stu in result2:
+            print(stu)
+        print("Second query".center(20, "-"))
+        query3 = """
+    SELECT city, COUNT(*) as total_city
+    FROM students
+    GROUP BY city
+    ORDER by  total_city DESC
+"""
+        cursor.execute(query3)
+        result3 =cursor.fetchall()
+        for  city in result3:
+            print(city)
+
+    except Exception as err:
+        print(err)
+    finally:
+        cursor.close()
+        connection.close()
+
+statisicalAnalysys()

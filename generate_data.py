@@ -4,10 +4,7 @@ from datetime import date, timedelta
 import random
 
 fake = Faker('en-IN')
-
-
 courses = ["Python","Django","React","Java","Data Science","Machine Learning","Web Development","SQL","Artificial Intelli-gence", 'Gen-AI', 'Agantic-AI', 'DA']
-
 cities = ["Delhi","Mumbai","Pune","Bangalore","Hyderabad","Chennai","Gurugram","Jaipur","Kolkata", 'Bazpur', 'Bihar', "Kokata", "Kashipur", "allahabad"]
 genders = ["Male", "Female", "Other"]
 def fake_generate_students_records(total_records = 100000):
