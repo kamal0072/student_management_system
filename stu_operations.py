@@ -25,9 +25,7 @@ def create_student( first_name,last_name ,email ,phone,age,gender,city ,course,m
     finally:
         cursor.close()
         connection.close()
-# create_student(
-#     'komal', 'pal', 'komalp27@gmail.com', 8976542980, 8.49, 'female', 'noida-6', 'reactJs',39.3
-# )
+
 
 
 
@@ -265,4 +263,4 @@ def statisicalAnalysys():
         cursor.close()
         connection.close()
 
-statisicalAnalysys()
+# statisicalAnalysys()
